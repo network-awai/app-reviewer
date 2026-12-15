@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.network-awai-app-reviewer-v1",
+  "ontologyApiName": "networkAwaiAppReviewer",
+  "ontologySha256": "b2c6b39e01feeacbc2ee6bb334ab1a188a11850b8225d5185bba11b501a39812",
+  "ontologyMetadataSha256": "b69f0ecd4c5fdd2568ce5c4622f47cdd6142732856289ad4652d1956d49f694d",
+  "sdkTreeSha256": "0bdf74657d24fad95fe26b9095d357ecb72dbe136e83c27420e6c06835c90f27",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "6c37ebe9f11aab6bfba66f6ee86425e26c308cc143434168216277f01c5e8606"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "3c1b87ec5f91dd54c07328d7466b10a0e92ce7250802f551786ad0edf073452e"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "349b32d9ba9290308dee96afc9337c350219dd4840af4b4db6e4330da98df843"
+    },
+    {
+      "path": "sdk/ontology/actions/activateMonitoring.ts",
+      "sha256": "b7b27d0ae7ae973099224829c017ace2e8652f800576ee3773ed88d49485128b"
+    },
+    {
+      "path": "sdk/ontology/actions/createSubmission.ts",
+      "sha256": "6f154a403e506d4a5b09f000211b06108ea1bf398b8945ed53ccc57816bf3768"
+    },
+    {
+      "path": "sdk/ontology/actions/revokePublishedApp.ts",
+      "sha256": "e135f15a09b25b112469ac8c5bcdd8b4782b846aef5ea208cb0050327e2ea49a"
+    },
+    {
+      "path": "sdk/ontology/actions/runAutomatedChecks.ts",
+      "sha256": "5f1a0b4b9b8f943901e3bf6f867e8d060b4e723a07b05819f5fceb22423fa0a8"
+    },
+    {
+      "path": "sdk/ontology/actions/submitDecision.ts",
+      "sha256": "f9774ec22b043ab311b6ac1db119f6b1f01c8258a14a21d1748c9aeea38d48ff"
+    },
+    {
+      "path": "sdk/ontology/actions/submitFinding.ts",
+      "sha256": "2aa16a0ab47ade7e590628fb5ddceec122318266580c469762d3f55d29715efe"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ee3398d2b373f505255327d91db6e52538622ca47e99d0f831c23bcc6f582b3d"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "a34bf94c41046c8ec1a244e09af5fe46af1a31a5c1ec4b57c6e724a052d1fcb2"
+    },
+    {
+      "path": "sdk/ontology/objects/AutomatedCheck.ts",
+      "sha256": "6de659fa9b8b62fd6fd54227636878c5a29f340b8de1384ed7c89ebc9ccacf6c"
+    },
+    {
+      "path": "sdk/ontology/objects/CapabilityProfile.ts",
+      "sha256": "be41c38477d838ae85f5392886dd4e363d4c9448a4fe884b089fcd4096eefccb"
+    },
+    {
+      "path": "sdk/ontology/objects/PostReleaseMonitor.ts",
+      "sha256": "cb195c03a8d937ed2ca65ff4b51468ae13bb86838881653754a125df1fa9b109"
+    },
+    {
+      "path": "sdk/ontology/objects/ReviewDecision.ts",
+      "sha256": "4034e2d3c36ec656cd087f2796017be26f635a4eeafd4783c681977d1d82062c"
+    },
+    {
+      "path": "sdk/ontology/objects/ReviewFinding.ts",
+      "sha256": "69a98197c3de8d4479d6228addc32abfdf321f2584d911134d2a07c35485a089"
+    },
+    {
+      "path": "sdk/ontology/objects/ReviewSubmission.ts",
+      "sha256": "f89310cd897ef390d7619463d33e71c92638966c7757a87ed458c65c81baf0e0"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
