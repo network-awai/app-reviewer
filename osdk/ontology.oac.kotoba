@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for network-awai/app-reviewer
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology network.awai.appreviewer.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "network-awai/app-reviewer")
+  (:iri-base "https://itonami.cloud/ns/app-reviewer#")
+
+  (class :app-reviewer/ReviewSubmission
+    (:extends [:kotoba/Resource])
+    (:implements [:app-reviewer/DomainGovernedArtifact])
+    (:primary-key :app-reviewer/entityId)
+    (:required [:app-reviewer/entityId :app-reviewer/appName :app-reviewer/appVersion :app-reviewer/submissionStatus :app-reviewer/submittedAt :app-reviewer/developerId :app-reviewer/isPublished])
+    (:invariant "A submission must transition through valid states only: submitted → auto_checking → auto_passed|auto_failed → in_review → approved|rejected|")
+    (:meaning "governs the state transitions of a review submission from intake through publication or revocation"))
+
+  (class :app-reviewer/AutomatedCheck
+    (:extends [:kotoba/Resource])
+    (:implements [:app-reviewer/DomainGovernedArtifact])
+    (:primary-key :app-reviewer/entityId)
+    (:required [:app-reviewer/entityId :app-reviewer/checkType :app-reviewer/checkResult :app-reviewer/executedAt :app-reviewer/durationMs :app-reviewer/isBlocking])
+    (:invariant "A submission cannot enter in_review status unless all blocking automated checks have completed with result passed")
+    (:meaning "ensures automated checks complete before human review begins"))
+
+  (class :app-reviewer/ReviewFinding
+    (:extends [:kotoba/Resource])
+    (:implements [:app-reviewer/DomainGovernedArtifact])
+    (:primary-key :app-reviewer/entityId)
+    (:required [:app-reviewer/entityId :app-reviewer/severity :app-reviewer/category :app-reviewer/description :app-reviewer/reportedAt :app-reviewer/isResolved])
+    (:invariant "A ReviewDecision can only be created when the submission is in in_review status and the reviewer has been assigned to the submission")
+    (:meaning "restricts decision submission to authorized reviewers with appropriate confidence thresholds"))
+
+  (class :app-reviewer/ReviewDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:app-reviewer/DomainGovernedArtifact])
+    (:primary-key :app-reviewer/entityId)
+    (:required [:app-reviewer/entityId :app-reviewer/decisionType :app-reviewer/decidedAt :app-reviewer/reviewerId :app-reviewer/rationale :app-reviewer/confidenceScore])
+    (:invariant "If any CapabilityProfile with riskLevel critical or requiresApproval true exists for a submission, the decision cannot be approve without an")
+    (:meaning "enforces that high-risk capabilities require explicit approval before publication"))
+
+  (class :app-reviewer/CapabilityProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:app-reviewer/DomainGovernedArtifact])
+    (:primary-key :app-reviewer/entityId)
+    (:required [:app-reviewer/entityId :app-reviewer/capabilityName :app-reviewer/riskLevel :app-reviewer/requiresApproval :app-reviewer/declaredAt])
+    (:invariant "A revoke decision can only be issued when the submission is in published status and an active PostReleaseMonitor has alertLevel critical or")
+    (:meaning "governs emergency revocation based on post-release monitoring alerts"))
+
+  (class :app-reviewer/PostReleaseMonitor
+    (:extends [:kotoba/Resource])
+    (:implements [:app-reviewer/DomainGovernedArtifact])
+    (:primary-key :app-reviewer/entityId)
+    (:required [:app-reviewer/entityId :app-reviewer/monitorType :app-reviewer/alertLevel :app-reviewer/lastCheckedAt :app-reviewer/anomalyCount :app-reviewer/isActive])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A monitoring record tracking an app's behavior and compliance after publication."))
+
+  (relation :app-reviewer/hasAutomatedCheck
+    (:from :app-reviewer/ReviewSubmission)
+    (:to :app-reviewer/AutomatedCheck)
+    (:foreign-key :app-reviewer/entityId))
+
+  (relation :app-reviewer/hasReviewFinding
+    (:from :app-reviewer/ReviewSubmission)
+    (:to :app-reviewer/ReviewFinding)
+    (:foreign-key :app-reviewer/entityId))
+
+  (relation :app-reviewer/hasReviewDecision
+    (:from :app-reviewer/ReviewSubmission)
+    (:to :app-reviewer/ReviewDecision)
+    (:foreign-key :app-reviewer/entityId))
+
+  (relation :app-reviewer/declaresCapability
+    (:from :app-reviewer/ReviewSubmission)
+    (:to :app-reviewer/CapabilityProfile)
+    (:foreign-key :app-reviewer/entityId))
+
+  (relation :app-reviewer/monitorsPublishedApp
+    (:from :app-reviewer/PostReleaseMonitor)
+    (:to :app-reviewer/ReviewSubmission)
+    (:foreign-key :app-reviewer/entityId))
+
+  (action :app-reviewer/create-submission
+    (:target :app-reviewer/ReviewSubmission)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new app review submission for evaluation before publication."))
+
+  (action :app-reviewer/run-automated-checks
+    (:target :app-reviewer/AutomatedCheck)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Execute automated policy, security, and runtime checks against a submission."))
+
+  (action :app-reviewer/submit-finding
+    (:target :app-reviewer/ReviewFinding)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a human-identified issue or observation during manual review."))
+
+  (action :app-reviewer/submit-decision
+    (:target :app-reviewer/ReviewDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submit a final review decision (approve, request_changes, or reject) for a submission."))
+
+  (action :app-reviewer/revoke-published-app
+    (:target :app-reviewer/ReviewDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Emergency revocation of a published app due to post-release issues."))
+
+  (action :app-reviewer/activate-monitoring
+    (:target :app-reviewer/PostReleaseMonitor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Activate post-release monitoring for a published application."))
+
+)
