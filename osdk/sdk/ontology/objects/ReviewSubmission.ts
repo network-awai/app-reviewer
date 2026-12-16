@@ -6,6 +6,8 @@ import type { ReviewFinding } from './ReviewFinding.js';
 import type { ReviewDecision } from './ReviewDecision.js';
 import type { CapabilityProfile } from './CapabilityProfile.js';
 import type { PostReleaseMonitor } from './PostReleaseMonitor.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -23,24 +25,29 @@ export namespace ReviewSubmission {
   export type PropertyKeys =
     | 'appName'
     | 'appVersion'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'developerId'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPublished'
-    | 'submissionStatus'
+    | 'ontologyVerificationState'
+    | 'priority'
+    | 'repositoryAnchorId'
+    | 'reviewerId'
+    | 'status'
     | 'submittedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly automatedChecks: AutomatedCheck.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly capabilityProfiles: CapabilityProfile.ObjectSet;
-    readonly decisions: ReviewDecision.ObjectSet;
+    readonly decision: ReviewDecision.ObjectSet;
     readonly findings: ReviewFinding.ObjectSet;
-    readonly publishedApp: $SingleLinkAccessor<PostReleaseMonitor>;
+    readonly postReleaseMonitors: PostReleaseMonitor.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
@@ -59,15 +66,15 @@ export namespace ReviewSubmission {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DeveloperId'
+     *   display name: 'CreatedAt'
      */
-    readonly developerId: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -95,15 +102,33 @@ export namespace ReviewSubmission {
     /**
      *   property status: active
      *
-     *   display name: 'IsPublished'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isPublished: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubmissionStatus'
+     *   display name: 'Priority'
      */
-    readonly submissionStatus: $PropType['string'] | undefined;
+    readonly priority: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReviewerId'
+     */
+    readonly reviewerId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Status'
+     */
+    readonly status: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -152,7 +177,7 @@ export interface ReviewSubmission extends $ObjectTypeDefinition {
     strictProps: ReviewSubmission.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ReviewSubmission';
-    description: 'An app submission awaiting evaluation before publication on the Kotodama platform.';
+    description: 'An app submission awaiting or undergoing review before publication.';
     displayName: 'Review Submission';
     icon: {
       type: 'blueprint';
@@ -161,17 +186,19 @@ export interface ReviewSubmission extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       automatedChecks: $ObjectMetadata.Link<AutomatedCheck, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       capabilityProfiles: $ObjectMetadata.Link<CapabilityProfile, true>;
-      decisions: $ObjectMetadata.Link<ReviewDecision, true>;
+      decision: $ObjectMetadata.Link<ReviewDecision, true>;
       findings: $ObjectMetadata.Link<ReviewFinding, true>;
-      publishedApp: $ObjectMetadata.Link<PostReleaseMonitor, false>;
+      postReleaseMonitors: $ObjectMetadata.Link<PostReleaseMonitor, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -192,15 +219,15 @@ export interface ReviewSubmission extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DeveloperId'
+       *   display name: 'CreatedAt'
        */
-      developerId: $PropertyDef<'string', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -228,15 +255,33 @@ export interface ReviewSubmission extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPublished'
+       *   display name: 'OntologyVerificationState'
        */
-      isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubmissionStatus'
+       *   display name: 'Priority'
        */
-      submissionStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      priority: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReviewerId'
+       */
+      reviewerId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Status'
+       */
+      status: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

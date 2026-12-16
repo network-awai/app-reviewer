@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace submitFinding {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     category: {
       displayName: 'Category';
       multiplicity: false;
@@ -53,17 +59,29 @@ export namespace submitFinding {
       nullable: false;
       type: 'string';
     };
-    isResolved: {
-      displayName: 'IsResolved';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
     reportedAt: {
       displayName: 'ReportedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    resolved: {
+      displayName: 'Resolved';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
     };
     severity: {
       displayName: 'Severity';
@@ -89,6 +107,8 @@ export namespace submitFinding {
    * Record a human-identified issue or observation during manual review.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly category: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -103,9 +123,13 @@ export namespace submitFinding {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isResolved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly reportedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly resolved?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly severity: ActionParam.PrimitiveType<'string'>;
 
@@ -138,6 +162,7 @@ export namespace submitFinding {
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} category
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} description
@@ -145,8 +170,10 @@ export namespace submitFinding {
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isResolved]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"timestamp">} [reportedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [resolved]
  * @param {ActionParam.PrimitiveType<"string">} severity
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest

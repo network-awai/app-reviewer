@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace submitDecision {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    confidenceScore: {
-      displayName: 'ConfidenceScore';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -29,10 +29,10 @@ export namespace submitDecision {
       nullable: false;
       type: 'timestamp';
     };
-    decisionType: {
-      displayName: 'DecisionType';
+    decidedBy: {
+      displayName: 'DecidedBy';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     egressPermitted: {
@@ -59,16 +59,28 @@ export namespace submitDecision {
       nullable: false;
       type: 'string';
     };
-    rationale: {
-      displayName: 'Rationale';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    reviewerId: {
-      displayName: 'ReviewerId';
+    outcome: {
+      displayName: 'Outcome';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    rationale: {
+      displayName: 'Rationale';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,16 +98,16 @@ export namespace submitDecision {
   };
 
   /**
-   * Submit a final review decision (approve, request_changes, or reject) for a submission.
+   * Finalize the review decision (approve, request_changes, or reject) for a submission.
    */
   export interface Params {
-    readonly confidenceScore?: ActionParam.PrimitiveType<'double'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly decidedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly decisionType: ActionParam.PrimitiveType<'string'>;
+    readonly decidedBy?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -105,9 +117,13 @@ export namespace submitDecision {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly rationale?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly reviewerId: ActionParam.PrimitiveType<'string'>;
+    readonly outcome: ActionParam.PrimitiveType<'string'>;
+
+    readonly rationale: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace submitDecision {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Submit a final review decision (approve, request_changes, or reject) for a submission.
+     * Finalize the review decision (approve, request_changes, or reject) for a submission.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: submitDecision.Params,
@@ -132,29 +148,31 @@ export namespace submitDecision {
 }
 
 /**
- * Submit a final review decision (approve, request_changes, or reject) for a submission.
+ * Finalize the review decision (approve, request_changes, or reject) for a submission.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} [confidenceScore]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"timestamp">} decidedAt
- * @param {ActionParam.PrimitiveType<"string">} decisionType
+ * @param {ActionParam.PrimitiveType<"string">} [decidedBy]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [rationale]
- * @param {ActionParam.PrimitiveType<"string">} reviewerId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} outcome
+ * @param {ActionParam.PrimitiveType<"string">} rationale
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface submitDecision extends ActionDefinition<submitDecision.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'submitDecision';
-    description: 'Submit a final review decision (approve, request_changes, or reject) for a submission.';
+    description: 'Finalize the review decision (approve, request_changes, or reject) for a submission.';
     displayName: 'Submit Decision';
     modifiedEntities: {
       ReviewDecision: {

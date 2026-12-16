@@ -17,16 +17,18 @@ import type {
 
 export namespace AutomatedCheck {
   export type PropertyKeys =
-    | 'checkResult'
+    | 'canonicalTargetId'
     | 'checkType'
     | 'createdAt'
-    | 'durationMs'
     | 'egressPermitted'
     | 'entityId'
-    | 'executedAt'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isBlocking'
+    | 'ontologyVerificationState'
+    | 'passed'
+    | 'ranAt'
+    | 'repositoryAnchorId'
+    | 'score'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -38,9 +40,9 @@ export namespace AutomatedCheck {
     /**
      *   property status: active
      *
-     *   display name: 'CheckResult'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly checkResult: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,12 +58,6 @@ export namespace AutomatedCheck {
     /**
      *   property status: active
      *
-     *   display name: 'DurationMs'
-     */
-    readonly durationMs: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
@@ -71,12 +67,6 @@ export namespace AutomatedCheck {
      *   display name: 'EntityId'
      */
     readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'ExecutedAt'
-     */
-    readonly executedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +82,33 @@ export namespace AutomatedCheck {
     /**
      *   property status: active
      *
-     *   display name: 'IsBlocking'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isBlocking: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Passed'
+     */
+    readonly passed: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RanAt'
+     */
+    readonly ranAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Score'
+     */
+    readonly score: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface AutomatedCheck extends $ObjectTypeDefinition {
     strictProps: AutomatedCheck.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AutomatedCheck';
-    description: 'A single automated evaluation (policy, security, or runtime) applied to a review submission.';
+    description: 'A single automated validation run (policy, security, runtime) against a submission.';
     displayName: 'Automated Check';
     icon: {
       type: 'blueprint';
@@ -146,10 +160,10 @@ export interface AutomatedCheck extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       submission: $ObjectMetadata.Link<ReviewSubmission, false>;
@@ -161,9 +175,9 @@ export interface AutomatedCheck extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CheckResult'
+       *   display name: 'CanonicalTargetId'
        */
-      checkResult: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,12 +193,6 @@ export interface AutomatedCheck extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DurationMs'
-       */
-      durationMs: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
@@ -194,12 +202,6 @@ export interface AutomatedCheck extends $ObjectTypeDefinition {
        *   display name: 'EntityId'
        */
       entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ExecutedAt'
-       */
-      executedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +217,33 @@ export interface AutomatedCheck extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsBlocking'
+       *   display name: 'OntologyVerificationState'
        */
-      isBlocking: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Passed'
+       */
+      passed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RanAt'
+       */
+      ranAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Score'
+       */
+      score: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

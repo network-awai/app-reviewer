@@ -23,17 +23,17 @@ export namespace createSubmission {
       nullable: false;
       type: 'string';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    developerId: {
-      displayName: 'DeveloperId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -59,14 +59,32 @@ export namespace createSubmission {
       nullable: false;
       type: 'string';
     };
-    isPublished: {
-      displayName: 'IsPublished';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    submissionStatus: {
-      displayName: 'SubmissionStatus';
+    priority: {
+      displayName: 'Priority';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    reviewerId: {
+      displayName: 'ReviewerId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    status: {
+      displayName: 'Status';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,16 +110,16 @@ export namespace createSubmission {
   };
 
   /**
-   * Create a new app review submission for evaluation before publication.
+   * Intake a new app submission for review, setting initial status to submitted.
    */
   export interface Params {
     readonly appName: ActionParam.PrimitiveType<'string'>;
 
     readonly appVersion: ActionParam.PrimitiveType<'string'>;
 
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly developerId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -111,9 +129,15 @@ export namespace createSubmission {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isPublished?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly submissionStatus: ActionParam.PrimitiveType<'string'>;
+    readonly priority?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly reviewerId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly status: ActionParam.PrimitiveType<'string'>;
 
     readonly submittedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace createSubmission {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create a new app review submission for evaluation before publication.
+     * Intake a new app submission for review, setting initial status to submitted.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: createSubmission.Params,
@@ -140,7 +164,7 @@ export namespace createSubmission {
 }
 
 /**
- * Create a new app review submission for evaluation before publication.
+ * Intake a new app submission for review, setting initial status to submitted.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
@@ -148,14 +172,17 @@ export namespace createSubmission {
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} appName
  * @param {ActionParam.PrimitiveType<"string">} appVersion
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [developerId]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isPublished]
- * @param {ActionParam.PrimitiveType<"string">} submissionStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} [priority]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [reviewerId]
+ * @param {ActionParam.PrimitiveType<"string">} status
  * @param {ActionParam.PrimitiveType<"timestamp">} [submittedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +190,7 @@ export namespace createSubmission {
 export interface createSubmission extends ActionDefinition<createSubmission.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'createSubmission';
-    description: 'Create a new app review submission for evaluation before publication.';
+    description: 'Intake a new app submission for review, setting initial status to submitted.';
     displayName: 'Create Submission';
     modifiedEntities: {
       ReviewSubmission: {

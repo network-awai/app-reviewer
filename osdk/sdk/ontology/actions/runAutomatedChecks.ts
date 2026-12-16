@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace runAutomatedChecks {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    checkResult: {
-      displayName: 'CheckResult';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     checkType: {
@@ -29,12 +29,6 @@ export namespace runAutomatedChecks {
       nullable: false;
       type: 'timestamp';
     };
-    durationMs: {
-      displayName: 'DurationMs';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
@@ -46,12 +40,6 @@ export namespace runAutomatedChecks {
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    executedAt: {
-      displayName: 'ExecutedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -65,11 +53,35 @@ export namespace runAutomatedChecks {
       nullable: false;
       type: 'string';
     };
-    isBlocking: {
-      displayName: 'IsBlocking';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    passed: {
+      displayName: 'Passed';
+      multiplicity: false;
+      nullable: false;
       type: 'boolean';
+    };
+    ranAt: {
+      displayName: 'RanAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    score: {
+      displayName: 'Score';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,28 +98,32 @@ export namespace runAutomatedChecks {
   };
 
   /**
-   * Execute automated policy, security, and runtime checks against a submission.
+   * Execute policy, security, and runtime checks against a submission and record results.
    */
   export interface Params {
-    readonly checkResult: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly checkType: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly durationMs?: ActionParam.PrimitiveType<'integer'> | null;
-
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
-
-    readonly executedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isBlocking?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly passed: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly ranAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly score: ActionParam.PrimitiveType<'double'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace runAutomatedChecks {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Execute automated policy, security, and runtime checks against a submission.
+     * Execute policy, security, and runtime checks against a submission and record results.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: runAutomatedChecks.Params,
@@ -132,29 +148,31 @@ export namespace runAutomatedChecks {
 }
 
 /**
- * Execute automated policy, security, and runtime checks against a submission.
+ * Execute policy, security, and runtime checks against a submission and record results.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} checkResult
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} checkType
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"integer">} [durationMs]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"timestamp">} executedAt
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isBlocking]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"boolean">} passed
+ * @param {ActionParam.PrimitiveType<"timestamp">} [ranAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} score
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface runAutomatedChecks extends ActionDefinition<runAutomatedChecks.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'runAutomatedChecks';
-    description: 'Execute automated policy, security, and runtime checks against a submission.';
+    description: 'Execute policy, security, and runtime checks against a submission and record results.';
     displayName: 'Run Automated Checks';
     modifiedEntities: {
       AutomatedCheck: {

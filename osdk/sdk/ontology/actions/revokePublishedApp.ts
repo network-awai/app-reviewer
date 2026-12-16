@@ -11,29 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace revokePublishedApp {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    confidenceScore: {
-      displayName: 'ConfidenceScore';
+    anomalyCount: {
+      displayName: 'AnomalyCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    decidedAt: {
-      displayName: 'DecidedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    decisionType: {
-      displayName: 'DecisionType';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -59,17 +53,35 @@ export namespace revokePublishedApp {
       nullable: false;
       type: 'string';
     };
-    rationale: {
-      displayName: 'Rationale';
+    lastCheckedAt: {
+      displayName: 'LastCheckedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    monitorStatus: {
+      displayName: 'MonitorStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    reviewerId: {
-      displayName: 'ReviewerId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
+    };
+    revokeTriggered: {
+      displayName: 'RevokeTriggered';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,16 +98,14 @@ export namespace revokePublishedApp {
   };
 
   /**
-   * Emergency revocation of a published app due to post-release issues.
+   * Trigger an emergency revoke of a published app based on post-release monitoring signals.
    */
   export interface Params {
-    readonly confidenceScore?: ActionParam.PrimitiveType<'double'> | null;
+    readonly anomalyCount: ActionParam.PrimitiveType<'integer'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly decidedAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly decisionType: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -105,9 +115,15 @@ export namespace revokePublishedApp {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly rationale?: ActionParam.PrimitiveType<'string'> | null;
+    readonly lastCheckedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly reviewerId: ActionParam.PrimitiveType<'string'>;
+    readonly monitorStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly revokeTriggered?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace revokePublishedApp {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Emergency revocation of a published app due to post-release issues.
+     * Trigger an emergency revoke of a published app based on post-release monitoring signals.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: revokePublishedApp.Params,
@@ -132,32 +148,34 @@ export namespace revokePublishedApp {
 }
 
 /**
- * Emergency revocation of a published app due to post-release issues.
+ * Trigger an emergency revoke of a published app based on post-release monitoring signals.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} [confidenceScore]
+ * @param {ActionParam.PrimitiveType<"integer">} anomalyCount
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} decidedAt
- * @param {ActionParam.PrimitiveType<"string">} decisionType
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [rationale]
- * @param {ActionParam.PrimitiveType<"string">} reviewerId
+ * @param {ActionParam.PrimitiveType<"timestamp">} lastCheckedAt
+ * @param {ActionParam.PrimitiveType<"string">} monitorStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [revokeTriggered]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface revokePublishedApp extends ActionDefinition<revokePublishedApp.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'revokePublishedApp';
-    description: 'Emergency revocation of a published app due to post-release issues.';
+    description: 'Trigger an emergency revoke of a published app based on post-release monitoring signals.';
     displayName: 'Revoke Published App';
     modifiedEntities: {
-      ReviewDecision: {
+      PostReleaseMonitor: {
         created: true;
         modified: false;
       };

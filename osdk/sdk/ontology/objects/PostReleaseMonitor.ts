@@ -17,36 +17,38 @@ import type {
 
 export namespace PostReleaseMonitor {
   export type PropertyKeys =
-    | 'alertLevel'
     | 'anomalyCount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
     | 'lastCheckedAt'
-    | 'monitorType'
+    | 'monitorStatus'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revokeTriggered'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly monitors: ReviewSubmission.ObjectSet;
+    readonly submission: $SingleLinkAccessor<ReviewSubmission>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AlertLevel'
-     */
-    readonly alertLevel: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'AnomalyCount'
      */
     readonly anomalyCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +82,33 @@ export namespace PostReleaseMonitor {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
-     */
-    readonly isActive: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'LastCheckedAt'
      */
     readonly lastCheckedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MonitorType'
+     *   display name: 'MonitorStatus'
      */
-    readonly monitorType: $PropType['string'] | undefined;
+    readonly monitorStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RevokeTriggered'
+     */
+    readonly revokeTriggered: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface PostReleaseMonitor extends $ObjectTypeDefinition {
     strictProps: PostReleaseMonitor.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PostReleaseMonitor';
-    description: "A monitoring record tracking an app's behavior and compliance after publication.";
+    description: 'Ongoing monitoring record for a published app, tracking runtime behavior and triggering emergency revoke if needed.';
     displayName: 'Post-Release Monitor';
     icon: {
       type: 'blueprint';
@@ -146,13 +160,13 @@ export interface PostReleaseMonitor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      monitors: $ObjectMetadata.Link<ReviewSubmission, true>;
+      submission: $ObjectMetadata.Link<ReviewSubmission, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,15 +175,15 @@ export interface PostReleaseMonitor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AlertLevel'
-       */
-      alertLevel: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'AnomalyCount'
        */
       anomalyCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +217,33 @@ export interface PostReleaseMonitor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
-       */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'LastCheckedAt'
        */
       lastCheckedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MonitorType'
+       *   display name: 'MonitorStatus'
        */
-      monitorType: $PropertyDef<'string', 'nullable', 'single'>;
+      monitorStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RevokeTriggered'
+       */
+      revokeTriggered: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *

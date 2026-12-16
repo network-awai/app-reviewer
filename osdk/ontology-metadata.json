@@ -1,175 +1,8 @@
 {
   "actionTypes": {
-    "activate-monitoring": {
-      "apiName": "activate-monitoring",
-      "description": "Activate post-release monitoring for a published application.",
-      "displayName": "Activate Monitoring",
-      "operations": [
-        {
-          "objectTypeApiName": "PostReleaseMonitor",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "alertLevel": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "AlertLevel",
-          "required": true,
-          "typeClasses": []
-        },
-        "anomalyCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "AnomalyCount",
-          "required": false,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isActive": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsActive",
-          "required": false,
-          "typeClasses": []
-        },
-        "lastCheckedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastCheckedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "monitorType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "MonitorType",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.activate-monitoring",
-      "status": "ACTIVE"
-    },
     "create-submission": {
       "apiName": "create-submission",
-      "description": "Create a new app review submission for evaluation before publication.",
+      "description": "Intake a new app submission for review, setting initial status to submitted.",
       "displayName": "Create Submission",
       "operations": [
         {
@@ -196,6 +29,15 @@
           "required": true,
           "typeClasses": []
         },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -203,15 +45,6 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
-          "typeClasses": []
-        },
-        "developerId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DeveloperId",
-          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -294,21 +127,48 @@
             }
           }
         },
-        "isPublished": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsPublished",
-          "required": false,
-          "typeClasses": []
-        },
-        "submissionStatus": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SubmissionStatus",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "priority": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "Priority",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "reviewerId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReviewerId",
+          "required": false,
+          "typeClasses": []
+        },
+        "status": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Status",
           "required": true,
           "typeClasses": []
         },
@@ -345,21 +205,30 @@
     },
     "revoke-published-app": {
       "apiName": "revoke-published-app",
-      "description": "Emergency revocation of a published app due to post-release issues.",
+      "description": "Trigger an emergency revoke of a published app based on post-release monitoring signals.",
       "displayName": "Revoke Published App",
       "operations": [
         {
-          "objectTypeApiName": "ReviewDecision",
+          "objectTypeApiName": "PostReleaseMonitor",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "confidenceScore": {
+        "anomalyCount": {
           "dataType": {
-            "type": "double"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "ConfidenceScore",
+          "displayName": "AnomalyCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -369,24 +238,6 @@
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "decidedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "DecidedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "decisionType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DecisionType",
           "required": true,
           "typeClasses": []
         },
@@ -470,22 +321,49 @@
             }
           }
         },
-        "rationale": {
+        "lastCheckedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastCheckedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "monitorStatus": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Rationale",
+          "displayName": "MonitorStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "reviewerId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReviewerId",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "revokeTriggered": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "RevokeTriggered",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -512,7 +390,7 @@
     },
     "run-automated-checks": {
       "apiName": "run-automated-checks",
-      "description": "Execute automated policy, security, and runtime checks against a submission.",
+      "description": "Execute policy, security, and runtime checks against a submission and record results.",
       "displayName": "Run Automated Checks",
       "operations": [
         {
@@ -521,13 +399,13 @@
         }
       ],
       "parameters": {
-        "checkResult": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CheckResult",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "checkType": {
@@ -548,15 +426,6 @@
           "required": true,
           "typeClasses": []
         },
-        "durationMs": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "DurationMs",
-          "required": false,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
@@ -572,15 +441,6 @@
           },
           "description": "",
           "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ExecutedAt",
           "required": true,
           "typeClasses": []
         },
@@ -646,13 +506,49 @@
             }
           }
         },
-        "isBlocking": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "passed": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsBlocking",
+          "displayName": "Passed",
+          "required": true,
+          "typeClasses": []
+        },
+        "ranAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RanAt",
           "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "score": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "Score",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -679,7 +575,7 @@
     },
     "submit-decision": {
       "apiName": "submit-decision",
-      "description": "Submit a final review decision (approve, request_changes, or reject) for a submission.",
+      "description": "Finalize the review decision (approve, request_changes, or reject) for a submission.",
       "displayName": "Submit Decision",
       "operations": [
         {
@@ -688,12 +584,12 @@
         }
       ],
       "parameters": {
-        "confidenceScore": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ConfidenceScore",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -715,13 +611,13 @@
           "required": true,
           "typeClasses": []
         },
-        "decisionType": {
+        "decidedBy": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "DecisionType",
-          "required": true,
+          "displayName": "DecidedBy",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -804,22 +700,40 @@
             }
           }
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "outcome": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Outcome",
+          "required": true,
+          "typeClasses": []
+        },
         "rationale": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "Rationale",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "reviewerId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReviewerId",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -855,6 +769,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "category": {
           "dataType": {
             "type": "string"
@@ -962,12 +885,12 @@
             }
           }
         },
-        "isResolved": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsResolved",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -977,6 +900,24 @@
           },
           "description": "",
           "displayName": "ReportedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "resolved": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Resolved",
           "required": false,
           "typeClasses": []
         },
@@ -1014,117 +955,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for network-awai/app-reviewer under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AutomatedCheck": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1137,7 +1070,7 @@
           "cardinality": "ONE",
           "displayName": "submission",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ReviewSubmission.has-automated-check.AutomatedCheck",
+          "linkTypeRid": "ri.ReviewSubmission.submission-has-automated-checks.AutomatedCheck",
           "objectTypeApiName": "ReviewSubmission",
           "status": "ACTIVE"
         }
@@ -1146,7 +1079,7 @@
         "aliases": [],
         "apiName": "AutomatedCheck",
         "datasources": [],
-        "description": "A single automated evaluation (policy, security, or runtime) applied to a review submission.",
+        "description": "A single automated validation run (policy, security, runtime) against a submission.",
         "displayName": "Automated Check",
         "icon": {
           "color": "#2D72D2",
@@ -1156,12 +1089,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "checkResult": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CheckResult",
-            "rid": "ri.AutomatedCheck.checkResult",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AutomatedCheck.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1192,18 +1125,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "durationMs": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "DurationMs",
-            "rid": "ri.AutomatedCheck.durationMs",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
@@ -1222,18 +1143,6 @@
             },
             "displayName": "EntityId",
             "rid": "ri.AutomatedCheck.entityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ExecutedAt",
-            "rid": "ri.AutomatedCheck.executedAt",
             "status": {
               "type": "active"
             },
@@ -1264,12 +1173,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isBlocking": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AutomatedCheck.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "passed": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsBlocking",
-            "rid": "ri.AutomatedCheck.isBlocking",
+            "displayName": "Passed",
+            "rid": "ri.AutomatedCheck.passed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ranAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RanAt",
+            "rid": "ri.AutomatedCheck.ranAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AutomatedCheck.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "score": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "Score",
+            "rid": "ri.AutomatedCheck.score",
             "status": {
               "type": "active"
             },
@@ -1310,7 +1267,7 @@
     "CapabilityProfile": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1323,7 +1280,7 @@
           "cardinality": "ONE",
           "displayName": "submission",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ReviewSubmission.declares-capability.CapabilityProfile",
+          "linkTypeRid": "ri.ReviewSubmission.submission-declares-capabilities.CapabilityProfile",
           "objectTypeApiName": "ReviewSubmission",
           "status": "ACTIVE"
         }
@@ -1332,7 +1289,7 @@
         "aliases": [],
         "apiName": "CapabilityProfile",
         "datasources": [],
-        "description": "A declared capability or permission profile associated with an app submission for policy evaluation.",
+        "description": "Declared capabilities and permissions of an app used for policy and security evaluation.",
         "displayName": "Capability Profile",
         "icon": {
           "color": "#2D72D2",
@@ -1342,6 +1299,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CapabilityProfile.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "capabilityName": {
             "dataType": {
               "type": "string"
@@ -1426,12 +1395,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "requiresApproval": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "RequiresApproval",
-            "rid": "ri.CapabilityProfile.requiresApproval",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CapabilityProfile.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CapabilityProfile.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1484,7 +1465,7 @@
     "PostReleaseMonitor": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1493,10 +1474,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "monitors",
-          "cardinality": "MANY",
-          "displayName": "monitors",
-          "linkTypeRid": "ri.PostReleaseMonitor.monitors-published-app.ReviewSubmission",
+          "apiName": "submission",
+          "cardinality": "ONE",
+          "displayName": "submission",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ReviewSubmission.submission-monitored-after-release.PostReleaseMonitor",
           "objectTypeApiName": "ReviewSubmission",
           "status": "ACTIVE"
         }
@@ -1505,7 +1487,7 @@
         "aliases": [],
         "apiName": "PostReleaseMonitor",
         "datasources": [],
-        "description": "A monitoring record tracking an app's behavior and compliance after publication.",
+        "description": "Ongoing monitoring record for a published app, tracking runtime behavior and triggering emergency revoke if needed.",
         "displayName": "Post-Release Monitor",
         "icon": {
           "color": "#2D72D2",
@@ -1515,24 +1497,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "alertLevel": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "AlertLevel",
-            "rid": "ri.PostReleaseMonitor.alertLevel",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "anomalyCount": {
             "dataType": {
               "type": "integer"
             },
             "displayName": "AnomalyCount",
             "rid": "ri.PostReleaseMonitor.anomalyCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PostReleaseMonitor.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1599,18 +1581,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsActive",
-            "rid": "ri.PostReleaseMonitor.isActive",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "lastCheckedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1623,12 +1593,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "monitorType": {
+          "monitorStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MonitorType",
-            "rid": "ri.PostReleaseMonitor.monitorType",
+            "displayName": "MonitorStatus",
+            "rid": "ri.PostReleaseMonitor.monitorStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PostReleaseMonitor.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PostReleaseMonitor.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "revokeTriggered": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "RevokeTriggered",
+            "rid": "ri.PostReleaseMonitor.revokeTriggered",
             "status": {
               "type": "active"
             },
@@ -1669,7 +1675,7 @@
     "ReviewDecision": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1682,7 +1688,7 @@
           "cardinality": "ONE",
           "displayName": "submission",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ReviewSubmission.has-review-decision.ReviewDecision",
+          "linkTypeRid": "ri.ReviewSubmission.submission-has-decision.ReviewDecision",
           "objectTypeApiName": "ReviewSubmission",
           "status": "ACTIVE"
         }
@@ -1691,7 +1697,7 @@
         "aliases": [],
         "apiName": "ReviewDecision",
         "datasources": [],
-        "description": "The final decision record for a review submission, including approve, request_changes, or reject outcomes.",
+        "description": "The final governance decision on a submission (approve, request_changes, or reject).",
         "displayName": "Review Decision",
         "icon": {
           "color": "#2D72D2",
@@ -1701,12 +1707,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "confidenceScore": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "ConfidenceScore",
-            "rid": "ri.ReviewDecision.confidenceScore",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ReviewDecision.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1737,12 +1743,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "decisionType": {
+          "decidedBy": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DecisionType",
-            "rid": "ri.ReviewDecision.decisionType",
+            "displayName": "DecidedBy",
+            "rid": "ri.ReviewDecision.decidedBy",
             "status": {
               "type": "active"
             },
@@ -1797,6 +1803,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ReviewDecision.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "outcome": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Outcome",
+            "rid": "ri.ReviewDecision.outcome",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "rationale": {
             "dataType": {
               "type": "string"
@@ -1809,12 +1839,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewerId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReviewerId",
-            "rid": "ri.ReviewDecision.reviewerId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ReviewDecision.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1855,7 +1885,7 @@
     "ReviewFinding": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1868,7 +1898,7 @@
           "cardinality": "ONE",
           "displayName": "submission",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ReviewSubmission.has-review-finding.ReviewFinding",
+          "linkTypeRid": "ri.ReviewSubmission.submission-has-findings.ReviewFinding",
           "objectTypeApiName": "ReviewSubmission",
           "status": "ACTIVE"
         }
@@ -1877,7 +1907,7 @@
         "aliases": [],
         "apiName": "ReviewFinding",
         "datasources": [],
-        "description": "A human-identified issue or observation recorded during manual review of a submission.",
+        "description": "A human-identified issue or observation recorded during manual review.",
         "displayName": "Review Finding",
         "icon": {
           "color": "#2D72D2",
@@ -1887,6 +1917,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ReviewFinding.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "category": {
             "dataType": {
               "type": "string"
@@ -1971,12 +2013,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isResolved": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsResolved",
-            "rid": "ri.ReviewFinding.isResolved",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ReviewFinding.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1989,6 +2031,30 @@
             },
             "displayName": "ReportedAt",
             "rid": "ri.ReviewFinding.reportedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ReviewFinding.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "resolved": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Resolved",
+            "rid": "ri.ReviewFinding.resolved",
             "status": {
               "type": "active"
             },
@@ -2041,7 +2107,7 @@
     "ReviewSubmission": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2053,7 +2119,7 @@
           "apiName": "automatedChecks",
           "cardinality": "MANY",
           "displayName": "automatedChecks",
-          "linkTypeRid": "ri.ReviewSubmission.has-automated-check.AutomatedCheck",
+          "linkTypeRid": "ri.ReviewSubmission.submission-has-automated-checks.AutomatedCheck",
           "objectTypeApiName": "AutomatedCheck",
           "status": "ACTIVE"
         },
@@ -2061,15 +2127,15 @@
           "apiName": "findings",
           "cardinality": "MANY",
           "displayName": "findings",
-          "linkTypeRid": "ri.ReviewSubmission.has-review-finding.ReviewFinding",
+          "linkTypeRid": "ri.ReviewSubmission.submission-has-findings.ReviewFinding",
           "objectTypeApiName": "ReviewFinding",
           "status": "ACTIVE"
         },
         {
-          "apiName": "decisions",
+          "apiName": "decision",
           "cardinality": "MANY",
-          "displayName": "decisions",
-          "linkTypeRid": "ri.ReviewSubmission.has-review-decision.ReviewDecision",
+          "displayName": "decision",
+          "linkTypeRid": "ri.ReviewSubmission.submission-has-decision.ReviewDecision",
           "objectTypeApiName": "ReviewDecision",
           "status": "ACTIVE"
         },
@@ -2077,17 +2143,34 @@
           "apiName": "capabilityProfiles",
           "cardinality": "MANY",
           "displayName": "capabilityProfiles",
-          "linkTypeRid": "ri.ReviewSubmission.declares-capability.CapabilityProfile",
+          "linkTypeRid": "ri.ReviewSubmission.submission-declares-capabilities.CapabilityProfile",
           "objectTypeApiName": "CapabilityProfile",
           "status": "ACTIVE"
         },
         {
-          "apiName": "publishedApp",
-          "cardinality": "ONE",
-          "displayName": "publishedApp",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PostReleaseMonitor.monitors-published-app.ReviewSubmission",
+          "apiName": "postReleaseMonitors",
+          "cardinality": "MANY",
+          "displayName": "postReleaseMonitors",
+          "linkTypeRid": "ri.ReviewSubmission.submission-monitored-after-release.PostReleaseMonitor",
           "objectTypeApiName": "PostReleaseMonitor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.app-reviewer-to-repository-anchor.ReviewSubmission",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.app-reviewer-to-canonical-parent.ReviewSubmission",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -2095,7 +2178,7 @@
         "aliases": [],
         "apiName": "ReviewSubmission",
         "datasources": [],
-        "description": "An app submission awaiting evaluation before publication on the Kotodama platform.",
+        "description": "An app submission awaiting or undergoing review before publication.",
         "displayName": "Review Submission",
         "icon": {
           "color": "#2D72D2",
@@ -2129,24 +2212,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.ReviewSubmission.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ReviewSubmission.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "developerId": {
+          "createdAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "DeveloperId",
-            "rid": "ri.ReviewSubmission.developerId",
+            "displayName": "CreatedAt",
+            "rid": "ri.ReviewSubmission.createdAt",
             "status": {
               "type": "active"
             },
@@ -2201,24 +2284,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPublished": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsPublished",
-            "rid": "ri.ReviewSubmission.isPublished",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ReviewSubmission.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "submissionStatus": {
+          "priority": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "Priority",
+            "rid": "ri.ReviewSubmission.priority",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SubmissionStatus",
-            "rid": "ri.ReviewSubmission.submissionStatus",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ReviewSubmission.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewerId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReviewerId",
+            "rid": "ri.ReviewSubmission.reviewerId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "status": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Status",
+            "rid": "ri.ReviewSubmission.status",
             "status": {
               "type": "active"
             },
@@ -2267,54 +2386,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "appReviewerGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "appReviewerGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.app-reviewer-to-repository-anchor.ReviewSubmission",
+          "objectTypeApiName": "ReviewSubmission",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "appReviewerDomainItems",
+          "cardinality": "MANY",
+          "displayName": "appReviewerDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.app-reviewer-to-canonical-parent.ReviewSubmission",
+          "objectTypeApiName": "ReviewSubmission",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "networkAwaiAppReviewer",
-    "description": "Ontology for evaluating Kotodama app submissions through automated checks, human review, and publication decisions with post-release monitoring.",
+    "description": "Ontology for evaluating, deciding, and monitoring Kotodama app submissions through automated checks, human review, and post-release governance.",
     "displayName": "App Review Platform",
     "rid": "ri.ontology.main.ontology.network-awai-app-reviewer-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

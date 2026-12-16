@@ -17,6 +17,7 @@ import type {
 
 export namespace CapabilityProfile {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'capabilityName'
     | 'createdAt'
     | 'declaredAt'
@@ -24,7 +25,8 @@ export namespace CapabilityProfile {
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'requiresApproval'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'riskLevel'
     | 'updatedAt'
     | 'validationDigest';
@@ -34,6 +36,12 @@ export namespace CapabilityProfile {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,9 +87,15 @@ export namespace CapabilityProfile {
     /**
      *   property status: active
      *
-     *   display name: 'RequiresApproval'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly requiresApproval: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +144,7 @@ export interface CapabilityProfile extends $ObjectTypeDefinition {
     strictProps: CapabilityProfile.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CapabilityProfile';
-    description: 'A declared capability or permission profile associated with an app submission for policy evaluation.';
+    description: 'Declared capabilities and permissions of an app used for policy and security evaluation.';
     displayName: 'Capability Profile';
     icon: {
       type: 'blueprint';
@@ -139,10 +153,10 @@ export interface CapabilityProfile extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       submission: $ObjectMetadata.Link<ReviewSubmission, false>;
@@ -151,6 +165,12 @@ export interface CapabilityProfile extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,9 +216,15 @@ export interface CapabilityProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RequiresApproval'
+       *   display name: 'OntologyVerificationState'
        */
-      requiresApproval: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
