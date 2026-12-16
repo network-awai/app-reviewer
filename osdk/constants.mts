@@ -3,8 +3,30 @@ export const ONTOLOGY_RID = "ri.ontology.main.ontology.network-awai-app-reviewer
 export const ONTOLOGY_NAMESPACE = "network.awai.appreviewer" as const;
 export const ONTOLOGY_API_NAME = "networkAwaiAppReviewer" as const;
 export const ONTOLOGY_DISPLAY_NAME = "App Review Platform" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for evaluating Kotodama app submissions through automated checks, human review, and publication decisions with post-release monitoring." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
+export const ONTOLOGY_SUMMARY = "Ontology for evaluating, deciding, and monitoring Kotodama app submissions through automated checks, human review, and post-release governance." as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "appReviewerToRepositoryAnchor",
+    "fromObject": "ReviewSubmission",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "appReviewerToCanonicalParent",
+    "fromObject": "ReviewSubmission",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 3 as const;
 export const SDK_PACKAGE_NAME = "@itonami/app-reviewer-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
@@ -42,10 +64,6 @@ export const ACTION_BINDINGS = {
     "primaryKey": "entityId"
   },
   "revoke-published-app": {
-    "objectType": "ReviewDecision",
-    "primaryKey": "entityId"
-  },
-  "activate-monitoring": {
     "objectType": "PostReleaseMonitor",
     "primaryKey": "entityId"
   }

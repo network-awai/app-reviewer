@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for network-awai/app-reviewer under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objReviewSubmission = defineObject({
   apiName: "ReviewSubmission",
   displayName: "Review Submission",
   pluralDisplayName: "Review Submissions",
-  description: "An app submission awaiting evaluation before publication on the Kotodama platform.",
+  description: "An app submission awaiting or undergoing review before publication.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -92,14 +136,17 @@ export const objReviewSubmission = defineObject({
     entityId: str(),
     appName: str(),
     appVersion: str(),
-    submissionStatus: str(),
+    status: str(),
     submittedAt: ts(),
-    developerId: str(),
-    isPublished: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    reviewerId: str(),
+    priority: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,21 +156,23 @@ export const objAutomatedCheck = defineObject({
   apiName: "AutomatedCheck",
   displayName: "Automated Check",
   pluralDisplayName: "Automated Checks",
-  description: "A single automated evaluation (policy, security, or runtime) applied to a review submission.",
+  description: "A single automated validation run (policy, security, runtime) against a submission.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     checkType: str(),
-    checkResult: str(),
-    executedAt: ts(),
-    durationMs: int(),
-    isBlocking: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    passed: bool(),
+    score: dbl(),
+    ranAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -133,7 +182,7 @@ export const objReviewFinding = defineObject({
   apiName: "ReviewFinding",
   displayName: "Review Finding",
   pluralDisplayName: "Review Findings",
-  description: "A human-identified issue or observation recorded during manual review of a submission.",
+  description: "A human-identified issue or observation recorded during manual review.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -143,11 +192,14 @@ export const objReviewFinding = defineObject({
     category: str(),
     description: str(),
     reportedAt: ts(),
-    isResolved: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    resolved: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -157,21 +209,23 @@ export const objReviewDecision = defineObject({
   apiName: "ReviewDecision",
   displayName: "Review Decision",
   pluralDisplayName: "Review Decisions",
-  description: "The final decision record for a review submission, including approve, request_changes, or reject outcomes.",
+  description: "The final governance decision on a submission (approve, request_changes, or reject).",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    decisionType: str(),
-    decidedAt: ts(),
-    reviewerId: str(),
+    outcome: str(),
     rationale: str(),
-    confidenceScore: dbl(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    decidedAt: ts(),
+    decidedBy: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -181,7 +235,7 @@ export const objCapabilityProfile = defineObject({
   apiName: "CapabilityProfile",
   displayName: "Capability Profile",
   pluralDisplayName: "Capability Profiles",
-  description: "A declared capability or permission profile associated with an app submission for policy evaluation.",
+  description: "Declared capabilities and permissions of an app used for policy and security evaluation.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -189,12 +243,14 @@ export const objCapabilityProfile = defineObject({
     entityId: str(),
     capabilityName: str(),
     riskLevel: str(),
-    requiresApproval: bool(),
     declaredAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -204,28 +260,30 @@ export const objPostReleaseMonitor = defineObject({
   apiName: "PostReleaseMonitor",
   displayName: "Post-Release Monitor",
   pluralDisplayName: "Post-Release Monitors",
-  description: "A monitoring record tracking an app's behavior and compliance after publication.",
+  description: "Ongoing monitoring record for a published app, tracking runtime behavior and triggering emergency revoke if needed.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    monitorType: str(),
-    alertLevel: str(),
-    lastCheckedAt: ts(),
+    monitorStatus: str(),
     anomalyCount: int(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    lastCheckedAt: ts(),
+    revokeTriggered: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkHasAutomatedCheck = defineLink({
-  apiName: "hasAutomatedCheck",
+export const linkSubmissionHasAutomatedChecks = defineLink({
+  apiName: "submissionHasAutomatedChecks",
   one: {
     object: objReviewSubmission,
     metadata: {
@@ -247,8 +305,8 @@ export const linkHasAutomatedCheck = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkHasReviewFinding = defineLink({
-  apiName: "hasReviewFinding",
+export const linkSubmissionHasFindings = defineLink({
+  apiName: "submissionHasFindings",
   one: {
     object: objReviewSubmission,
     metadata: {
@@ -270,14 +328,14 @@ export const linkHasReviewFinding = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkHasReviewDecision = defineLink({
-  apiName: "hasReviewDecision",
+export const linkSubmissionHasDecision = defineLink({
+  apiName: "submissionHasDecision",
   one: {
     object: objReviewSubmission,
     metadata: {
-      apiName: "decisions",
-      displayName: "decisions",
-      pluralDisplayName: "decisions",
+      apiName: "decision",
+      displayName: "decision",
+      pluralDisplayName: "decision",
       visibility: "NORMAL",
     },
   },
@@ -293,8 +351,8 @@ export const linkHasReviewDecision = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkDeclaresCapability = defineLink({
-  apiName: "declaresCapability",
+export const linkSubmissionDeclaresCapabilities = defineLink({
+  apiName: "submissionDeclaresCapabilities",
   one: {
     object: objReviewSubmission,
     metadata: {
@@ -316,40 +374,86 @@ export const linkDeclaresCapability = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkMonitorsPublishedApp = defineLink({
-  apiName: "monitorsPublishedApp",
+export const linkSubmissionMonitoredAfterRelease = defineLink({
+  apiName: "submissionMonitoredAfterRelease",
   one: {
-    object: objPostReleaseMonitor,
+    object: objReviewSubmission,
     metadata: {
-      apiName: "monitors",
-      displayName: "monitors",
-      pluralDisplayName: "monitors",
+      apiName: "postReleaseMonitors",
+      displayName: "postReleaseMonitors",
+      pluralDisplayName: "postReleaseMonitors",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objReviewSubmission,
+    object: objPostReleaseMonitor,
     metadata: {
-      apiName: "publishedApp",
-      displayName: "publishedApp",
-      pluralDisplayName: "publishedApp",
+      apiName: "submission",
+      displayName: "submission",
+      pluralDisplayName: "submission",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "appReviewerToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "appReviewerGovernedRecords",
+      displayName: "appReviewerGovernedRecords",
+      pluralDisplayName: "appReviewerGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objReviewSubmission,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "appReviewerToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "appReviewerDomainItems",
+      displayName: "appReviewerDomainItems",
+      pluralDisplayName: "appReviewerDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objReviewSubmission,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionCreateSubmission = defineCreateObjectAction({
   objectType: objReviewSubmission,
   apiName: "create-submission",
   displayName: "Create Submission",
-  description: "Create a new app review submission for evaluation before publication.",
+  description: "Intake a new app submission for review, setting initial status to submitted.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     appName: reqStr(),
     appVersion: reqStr(),
-    submissionStatus: reqStr(),
+    status: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -362,13 +466,13 @@ export const actionRunAutomatedChecks = defineCreateObjectAction({
   objectType: objAutomatedCheck,
   apiName: "run-automated-checks",
   displayName: "Run Automated Checks",
-  description: "Execute automated policy, security, and runtime checks against a submission.",
+  description: "Execute policy, security, and runtime checks against a submission and record results.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     checkType: reqStr(),
-    checkResult: reqStr(),
-    executedAt: reqTs(),
+    passed: reqBool(),
+    score: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -400,13 +504,13 @@ export const actionSubmitDecision = defineCreateObjectAction({
   objectType: objReviewDecision,
   apiName: "submit-decision",
   displayName: "Submit Decision",
-  description: "Submit a final review decision (approve, request_changes, or reject) for a submission.",
+  description: "Finalize the review decision (approve, request_changes, or reject) for a submission.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    decisionType: reqStr(),
+    outcome: reqStr(),
+    rationale: reqStr(),
     decidedAt: reqTs(),
-    reviewerId: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -416,34 +520,15 @@ export const actionSubmitDecision = defineCreateObjectAction({
 });
 
 export const actionRevokePublishedApp = defineCreateObjectAction({
-  objectType: objReviewDecision,
+  objectType: objPostReleaseMonitor,
   apiName: "revoke-published-app",
   displayName: "Revoke Published App",
-  description: "Emergency revocation of a published app due to post-release issues.",
+  description: "Trigger an emergency revoke of a published app based on post-release monitoring signals.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    decisionType: reqStr(),
-    decidedAt: reqTs(),
-    reviewerId: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionActivateMonitoring = defineCreateObjectAction({
-  objectType: objPostReleaseMonitor,
-  apiName: "activate-monitoring",
-  displayName: "Activate Monitoring",
-  description: "Activate post-release monitoring for a published application.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    monitorType: reqStr(),
-    alertLevel: reqStr(),
+    monitorStatus: reqStr(),
+    anomalyCount: reqInt(),
     lastCheckedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),

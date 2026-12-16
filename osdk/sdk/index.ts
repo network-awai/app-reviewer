@@ -1,5 +1,4 @@
 export {
-  activateMonitoring,
   createSubmission,
   revokePublishedApp,
   runAutomatedChecks,
@@ -14,6 +13,8 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   AutomatedCheck,
   CapabilityProfile,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   PostReleaseMonitor,
   ReviewDecision,
   ReviewFinding,

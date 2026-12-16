@@ -1,4 +1,3 @@
-export { activateMonitoring } from './actions/activateMonitoring.js';
 export { createSubmission } from './actions/createSubmission.js';
 export { revokePublishedApp } from './actions/revokePublishedApp.js';
 export { runAutomatedChecks } from './actions/runAutomatedChecks.js';

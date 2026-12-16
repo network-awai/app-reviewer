@@ -17,16 +17,18 @@ import type {
 
 export namespace ReviewDecision {
   export type PropertyKeys =
-    | 'confidenceScore'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'decidedAt'
-    | 'decisionType'
+    | 'decidedBy'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
+    | 'outcome'
     | 'rationale'
-    | 'reviewerId'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -38,9 +40,9 @@ export namespace ReviewDecision {
     /**
      *   property status: active
      *
-     *   display name: 'ConfidenceScore'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly confidenceScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,9 +58,9 @@ export namespace ReviewDecision {
     /**
      *   property status: active
      *
-     *   display name: 'DecisionType'
+     *   display name: 'DecidedBy'
      */
-    readonly decisionType: $PropType['string'] | undefined;
+    readonly decidedBy: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +88,27 @@ export namespace ReviewDecision {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Outcome'
+     */
+    readonly outcome: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'Rationale'
      */
     readonly rationale: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewerId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reviewerId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface ReviewDecision extends $ObjectTypeDefinition {
     strictProps: ReviewDecision.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ReviewDecision';
-    description: 'The final decision record for a review submission, including approve, request_changes, or reject outcomes.';
+    description: 'The final governance decision on a submission (approve, request_changes, or reject).';
     displayName: 'Review Decision';
     icon: {
       type: 'blueprint';
@@ -146,10 +160,10 @@ export interface ReviewDecision extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       submission: $ObjectMetadata.Link<ReviewSubmission, false>;
@@ -161,9 +175,9 @@ export interface ReviewDecision extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ConfidenceScore'
+       *   display name: 'CanonicalTargetId'
        */
-      confidenceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,9 +193,9 @@ export interface ReviewDecision extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DecisionType'
+       *   display name: 'DecidedBy'
        */
-      decisionType: $PropertyDef<'string', 'nullable', 'single'>;
+      decidedBy: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +223,27 @@ export interface ReviewDecision extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Outcome'
+       */
+      outcome: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'Rationale'
        */
       rationale: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewerId'
+       *   display name: 'RepositoryAnchorId'
        */
-      reviewerId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

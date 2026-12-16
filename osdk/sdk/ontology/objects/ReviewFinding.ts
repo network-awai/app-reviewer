@@ -17,6 +17,7 @@ import type {
 
 export namespace ReviewFinding {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'category'
     | 'createdAt'
     | 'description'
@@ -24,8 +25,10 @@ export namespace ReviewFinding {
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isResolved'
+    | 'ontologyVerificationState'
     | 'reportedAt'
+    | 'repositoryAnchorId'
+    | 'resolved'
     | 'severity'
     | 'updatedAt'
     | 'validationDigest';
@@ -35,6 +38,12 @@ export namespace ReviewFinding {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,15 +89,27 @@ export namespace ReviewFinding {
     /**
      *   property status: active
      *
-     *   display name: 'IsResolved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isResolved: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ReportedAt'
      */
     readonly reportedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Resolved'
+     */
+    readonly resolved: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface ReviewFinding extends $ObjectTypeDefinition {
     strictProps: ReviewFinding.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ReviewFinding';
-    description: 'A human-identified issue or observation recorded during manual review of a submission.';
+    description: 'A human-identified issue or observation recorded during manual review.';
     displayName: 'Review Finding';
     icon: {
       type: 'blueprint';
@@ -146,10 +167,10 @@ export interface ReviewFinding extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       submission: $ObjectMetadata.Link<ReviewSubmission, false>;
@@ -158,6 +179,12 @@ export interface ReviewFinding extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,15 +230,27 @@ export interface ReviewFinding extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsResolved'
+       *   display name: 'OntologyVerificationState'
        */
-      isResolved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ReportedAt'
        */
       reportedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Resolved'
+       */
+      resolved: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for network-awai/app-reviewer
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology network.awai.appreviewer.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "network-awai/app-reviewer")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 1110)
+    (:md/sha256 "749ebbe21941771b634622d338c8e4aaa71b60418670eb8a220cd1a28fc68fcc"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "design/review-process.md")
+    (:md/role :doc)
+    (:md/bytes 1760)
+    (:md/sha256 "043eef87181094cbe5ebd85b51ad69618173e409d737485108d2d58fadc4e212"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/reviewer-decide-aiueos-dapp.md")
+    (:md/role :doc)
+    (:md/bytes 2256)
+    (:md/sha256 "52b6d87d86b1cd94997ac8be685f4d37633e7087db028c10f9490d27cb6f4a57"))
+
+)
